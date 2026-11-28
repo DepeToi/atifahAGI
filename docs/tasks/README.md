@@ -99,7 +99,8 @@ Codex 按 `docs/review/standards.md` §4 的 A/B/C 级核验 CI 与风险对应�
 
 ## 8. 任务包索引
 
-> 任务包与状态 / PR 的唯一对照表：创建 PR 时追加行，状态流转与合并收口时更新对应单元格；不在正文或其他文档散写任务引用（GIT-05）。
+> 任务包与 PR 的唯一对照表，由架构侧（Claude）在 Arch PR 中维护：任务包合并后追加行，收口后更新状态单元格；**Feature PR 与 status-batch 收口不得修改本表**（本文件为 arch 类路径，Feature 门禁与 GIT-02 status-batch 白名单均不放行）；状态列仅为快照，唯一权威是各任务包 front matter。不在正文或其他文档散写任务引用（GIT-05）。
 
 | 编号 | 标题 | 服务 | contract_baseline | 状态 | PR |
 | --- | --- | --- | --- | --- | --- |
+| T-001 | 管理后台 根目录空壳锁文件清理 | admin-web | arch-baseline-v0.1 | done | #7（收口 #10） |
