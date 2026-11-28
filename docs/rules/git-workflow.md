@@ -50,6 +50,7 @@
 - 改路由/端口/服务名：同步 `README.md` 端口表与相关契约/文档。
 - 改共享配置：只改 `deploy/nacos/config/common-application.yaml`，并提醒导入 Nacos。
 - 新增缓存 Key / Topic / 消费组：先登记 `CacheKeys` / `MqTopics` / `MqConsumerGroups`。
+- 交叉引用记录（ADR、契约基线、任务包、评审报告等）一律收敛到对应文档的唯一对照表——冻结记录 `docs/contracts/README.md` §3、ADR 索引 `docs/adr/README.md`、任务包索引 `docs/tasks/README.md` §8、报告索引 `docs/review/reports/README.md`——新增记录只追加表行；禁止在正文散写引用或状态标注。
 
 ## GIT-06 提交前自检
 
