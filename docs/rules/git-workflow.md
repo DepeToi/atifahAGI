@@ -68,4 +68,4 @@ git status              # 确认没有无关文件
 
 - 同一工作区同一时刻只允许一个角色写文件；并行任务用独立分支或 `git worktree`。
 - 实现侧不得修改契约、规则、父 pom 或其他服务；需要变更时回到架构侧走契约 PR。评审侧只读 diff，不提交修复或构建产物；修复回到实现者。
-- Feature 由实现侧完成；Arch/Ops/Docs 由架构侧完成；两者不得混在同一个 PR。
+- Feature 由实现侧完成；Arch/Ops/Docs 由架构侧完成；两者不得混在同一个 PR（Feature 与 Docs 的组合可按 ADR-0003 声明机制执行）。
