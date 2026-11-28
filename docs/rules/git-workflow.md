@@ -23,6 +23,7 @@
 - PR 必须使用 `.github/pull_request_template.md`，写清改了什么、为什么、影响面、如何验证。
 - 契约变更必须单独开 PR，不得混在功能 PR 里。
 - 维护者合并后的批量 `done` 收口是“禁止 status-only PR”的唯一例外：使用带 `status-batch` 标签的 PR，只改任务包 front matter，并在描述中列出对应已合并 PR。
+- 混合变更：PR「类型（必填）」可声明多个类型（如 `Arch + Ops`），按最高风险类型（Feature > Arch > Ops > Docs）确定必需产物与评审口径；Feature 不得与 Arch/Ops 混合；提交标题的 type/scope 取最高风险类型（ADR-0003）。
 
 ## GIT-03 变更边界
 

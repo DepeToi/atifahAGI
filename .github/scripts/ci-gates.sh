@@ -2,7 +2,7 @@
 # ci-gates.sh — CI 门禁统一入口（ADR-0001 R6；规则依据 docs/review/standards.md §5）
 # 用法：ci-gates.sh <detect|scope|static|task|size|compose>
 #   detect  变更分类：docs_only / deploy_changed 写入 GITHUB_OUTPUT（docs-only PR 跳过构建 job）
-#   scope   PR 类型与路径一致性（SCOPE-01、GIT-07）+ Feature 任务包与「允许修改」校验
+#   scope   PR 类型（支持多类型混合声明，ADR-0003）与路径一致性（SCOPE-01、GIT-07）+ Feature 任务包与「允许修改」校验
 #           （SCOPE-03 受保护文件授权与 DOC-01 契约变更流程由 Codex 评审覆盖，本脚本未实现）
 #   static  静态规则，只查 diff 新增行（DB-02、CODE-01/04/08、ARCH-03/04）
 #   task    任务包 front matter 与基线标签（DOC-04 机械部分）
@@ -77,26 +77,35 @@ do_scope() {
   local files; files=$(changed)
   if [ -z "$files" ]; then echo "INFO: 无变更，跳过 scope"; return 0; fi
 
-  # PR 类型：模板行「- 类型（必填）：X」，占位多选/未填均拒绝（GIT-02/DOC-03）
-  local type
+  # PR 类型：模板行「- 类型（必填）：X」，支持声明 1-4 个类型（ADR-0003）；占位多选/未填均拒绝
+  local type type_count type_disp
   type=$(printf '%s\n' "$PR_BODY" | grep -m1 '类型（必填）' | grep -oE 'Feature|Arch|Ops|Docs' | sort -u || true)
-  if [ "$(printf '%s' "$type" | wc -w)" -ne 1 ]; then
-    echo "[FAIL] SCOPE: PR 描述「类型（必填）」须且只能填一项 Feature/Arch/Ops/Docs（GIT-02/DOC-03）"
+  type_count=$(printf '%s' "$type" | wc -w)
+  if [ "$type_count" -lt 1 ] || [ "$type_count" -gt 4 ]; then
+    echo "[FAIL] SCOPE: PR 描述「类型（必填）」须填写 Feature/Arch/Ops/Docs 中的一个或多个（ADR-0003）"
     return 1
   fi
+  # 组合矩阵（ADR-0003）：Docs 可与任意类型组合；Feature 仅可单独或与 Docs 组合
+  if printf '%s' "$type" | grep -qx 'Feature' && printf '%s' "$type" | grep -qE '^(Arch|Ops)$'; then
+    echo "[FAIL] SCOPE: Feature 不得与 Arch/Ops 混合申报（AGENTS.md §0、GIT-07）"
+    return 1
+  fi
+  type_disp=$(printf '%s' "$type" | tr '\n' '+' | sed 's/+$//')
 
-  # 类型 → 允许的路径类别；混类一律拒绝（GIT-07：一个 PR 只做一件事）
+  # 各声明类型的允许路径类别取并集（ADR-0003）
   # status-batch 为维护者批量 done 收口例外（GIT-02）：额外放行任务包路径，且只允许任务包变更
-  local ok status_batch=false
+  local ok="" status_batch=false t
   case ",${PR_LABELS}," in
     *,status-batch,*) status_batch=true ;;
   esac
-  case "$type" in
-    Arch)    ok="arch docs" ;;
-    Ops)     ok="ops docs" ;;
-    Docs)    ok="docs" ;;
-    Feature) ok="task feat" ;;
-  esac
+  for t in $type; do
+    case "$t" in
+      Arch)    ok="$ok arch docs" ;;
+      Ops)     ok="$ok ops docs" ;;
+      Docs)    ok="$ok docs" ;;
+      Feature) ok="$ok task feat" ;;
+    esac
+  done
   if [ "$status_batch" = true ]; then
     ok="$ok task"
   fi
@@ -112,11 +121,11 @@ do_scope() {
     esac
     case " $ok " in
       *" $c "*) ;;
-      *) echo "[FAIL] SCOPE: $f 属于 ${c} 类路径，与 PR 类型 ${type} 不符（允许：${ok}；SCOPE-01/03、GIT-07）"; fails=1 ;;
+      *) echo "[FAIL] SCOPE: $f 属于 ${c} 类路径，与 PR 类型 ${type_disp} 不符（允许：${ok}；SCOPE-01、GIT-07）"; fails=1 ;;
     esac
   done < <(printf '%s\n' "$files")
 
-  echo "变更分类统计：arch=${arch_n} ops=${ops_n} docs=${docs_n} feature=${feat_n} task=${task_n}（PR 类型：${type}）"
+  echo "变更分类统计：arch=${arch_n} ops=${ops_n} docs=${docs_n} feature=${feat_n} task=${task_n}（PR 类型：${type_disp}）"
 
   # status-batch 例外只允许改任务包（GIT-02），夹带其他路径直接拒绝
   if [ "$status_batch" = true ]; then
@@ -130,7 +139,7 @@ do_scope() {
   fi
 
   # Feature 附加校验：任务包存在、status=in-review、路径 ⊆「允许修改」
-  if [ "$type" = "Feature" ]; then
+  if printf '%s' "$type" | grep -qx 'Feature'; then
     local task_list t st task_file allowed pat ok_match
     task_list=$(changed 'docs/tasks/T-*.md')
     if [ -z "$task_list" ]; then
@@ -173,7 +182,7 @@ do_scope() {
   fi
 
   if [ "$fails" -eq 0 ]; then
-    echo "scope 通过（类型：${type}）"
+    echo "scope 通过（类型：${type_disp}）"
   else
     return 1
   fi

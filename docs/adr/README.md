@@ -26,3 +26,4 @@
 | --- | --- | --- | --- |
 | [0001](0001-ai-collaboration-workflow.md) | AI 协作工作流与自动化门禁 | 已采纳 | 2026-11-28 |
 | [0002](0002-contract-freeze-baseline.md) | 契约首次冻结 arch-baseline-v0.1 | 已采纳 | 2026-11-29 |
+| [0003](0003-mixed-change-declaration.md) | 混合变更声明机制 | 已采纳 | 2026-11-29 |
