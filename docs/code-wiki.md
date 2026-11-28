@@ -572,7 +572,7 @@ curl http://127.0.0.1:9090/actuator/health   # Gateway 管理端口，仅宿主�
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) 六个 job：
 
 1. **detect**：变更分类（docs-only / deploy 变更检测）。
-2. **gates**：变更分类一致性（SCOPE-01 · GIT-07）、静态规则（DB-02 · CODE-01/04/08 · ARCH-03/04）、任务包 front matter（DOC-04）与 diff 大小（SCOPE-02）门禁。
+2. **gates**：变更分类一致性（SCOPE-01 · GIT-07，支持多类型混合声明 ADR-0003）、静态规则（DB-02 · CODE-01/04/08 · ARCH-03/04）、任务包 front matter（DOC-04）与 diff 大小（SCOPE-02）门禁。
 3. **backend**：JDK 21（Temurin），`mvn -B -ntp verify` 全量验证。
 4. **frontend**：Node 22，`npm ci` + `npm run build`（含 vue-tsc）。
 5. **ops-config**：deploy/** 变更时校验 compose 文件语法。

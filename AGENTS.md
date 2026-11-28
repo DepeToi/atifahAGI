@@ -21,7 +21,7 @@
 | Codex（评审） | 只读评审 diff、合规检查与风险匹配的验证 | PR 评审评论；按需写 `docs/review/reports/**` | 不改代码/契约/规则/任务实现 |
 | 人类（维护者） | 确认架构、合并 PR、处理升级 | 全部 | — |
 
-**变更分四类**（混合变更按最高风险类型处理；Feature 不得夹带 Arch/Ops 路径；契约变更必须单独 PR）：
+**变更分四类**（PR「类型（必填）」可声明多个类型，按最高风险类型确定必需产物与评审口径：Feature > Arch > Ops > Docs；Feature 不得与 Arch/Ops 混合；契约变更必须单独 PR；机制见 ADR-0003 与 `docs/rules/git-workflow.md` GIT-02）：
 
 | 类型 | 范围 | 必需产物 | 评审 |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@
 - 治理入口文件（根/模块 `AGENTS.md`、`CLAUDE.md`、`docs/tasks/README.md`、`docs/tasks/_TEMPLATE.md`、`docs/review/standards.md`、`docs/review/report-template.md`、`docs/review/reports/README.md`）一律归 Arch，避免被 Docs 兜底跳过语义评审。
 - 任务包 `docs/tasks/T-*.md` **只随 Feature PR 变更**（状态流转与实现同一提交）；维护者合并后的批量 `done` 收口按 `docs/rules/git-workflow.md` GIT-02 的 `status-batch` 例外执行，Arch/Ops/Docs PR 不得夹带任务包。
 - 分类表覆盖所有可提交路径；未列出的根级文件默认按 Ops 处理，新增根级文件必须同步更新本表。
-- 提交标题：Feature 用 `type(scope): T-xxx 摘要`；Arch/Ops/Docs 用 `type(scope): 摘要`，不得伪造任务编号。
+- 提交标题：Feature 用 `type(scope): T-xxx 摘要`；Arch/Ops/Docs 用 `type(scope): 摘要`，不得伪造任务编号；混合 PR 的 type 与 scope 取最高风险类型。
 
 **交接只通过仓库完成**，不依赖对话记忆：
 
