@@ -28,7 +28,7 @@
 | Feature | 业务服务、管理端业务代码 | 任务包 `docs/tasks/T-xxx-*.md` | Codex 语义评审；按风险核验 CI 与补充测试 |
 | Arch | `atifah-common/**`、`atifah-gateway/**`、根/父 `pom.xml`、`docs/contracts/**`、`docs/rules/**`、`docs/adr/**`、根/模块 `AGENTS.md`、`CLAUDE.md`、`docs/tasks/README.md`、`docs/tasks/_TEMPLATE.md`、`docs/review/standards.md`、`docs/review/report-template.md`、`docs/review/reports/README.md` | ADR（按 DOC-01：首次冻结、破坏性变更、跨服务语义、新组件必需；兼容新增只需契约 diff 与变更说明） | Codex 语义评审；高风险变更针对性验证 |
 | Ops | `deploy/**`、`.github/**`、Dockerfile、构建/部署脚本 | PR 描述中的变更说明、影响面、验证命令与回滚方式 | Codex 轻评审（安全/配置）+ 相关配置验证 |
-| Docs | `docs/**`（非契约/ADR/rules/治理入口，且不含任务包 `docs/tasks/T-*.md`）、`README.md`、`TODO.md`、已归档报告 `docs/review/reports/*.md` | PR 描述 | CI + 人工；Codex 可免 |
+| Docs | `docs/**`（非契约/ADR/rules/治理入口，且不含任务包 `docs/tasks/T-*.md`）、`README.md`、已归档报告 `docs/review/reports/*.md` | PR 描述 | CI + 人工；Codex 可免 |
 
 - 治理入口文件（根/模块 `AGENTS.md`、`CLAUDE.md`、`docs/tasks/README.md`、`docs/tasks/_TEMPLATE.md`、`docs/review/standards.md`、`docs/review/report-template.md`、`docs/review/reports/README.md`）一律归 Arch，避免被 Docs 兜底跳过语义评审。
 - 任务包 `docs/tasks/T-*.md` **只随 Feature PR 变更**（状态流转与实现同一提交）；维护者合并后的批量 `done` 收口按 `docs/rules/git-workflow.md` GIT-02 的 `status-batch` 例外执行，Arch/Ops/Docs PR 不得夹带任务包。
