@@ -1,11 +1,11 @@
 ---
 id: T-001
 title: 管理后台 根目录空壳锁文件清理
-status: in-review
+status: done
 implementer: codebuddy
 created: 2026-11-29
 updated: 2026-11-29
-status_reason: 实现完成，随本 PR 提交评审
+status_reason: PR #7 已合并、CI 全绿、验收标准满足；维护者授权批量收口（明确豁免 Codex 评审）
 contract_baseline: arch-baseline-v0.1
 related_adr: []
 ---
