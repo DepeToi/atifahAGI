@@ -2,7 +2,8 @@ name: CI
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    # labeled：status-batch 标签在最后一次 synchronize 之后添加时重跑 scope 门禁（GIT-02 批量收口例外）
+    types: [opened, synchronize, reopened, labeled]
   push:
     # 默认分支是 main；保留 master 以兼容旧分支名
     branches: [master, main]
