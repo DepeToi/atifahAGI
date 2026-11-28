@@ -154,5 +154,11 @@ jobs:
       # 的非法范围导致失败，CLI 直接扫全量历史，任何事件类型都稳定
       - name: Run gitleaks
         run: |
-          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz
+          GITLEAKS_VERSION=8.24.3
+          # 固定 SHA256（来源：官方 release gitleaks_8.24.3_checksums.txt 的 linux_x64 条目），
+          # 防止 release 资产被替换后 curl|tar 直接执行未知二进制（供应链加固）
+          GITLEAKS_SHA256=9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+          curl -sSfLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar xz -f gitleaks.tar.gz
           ./gitleaks detect --source . --redact --exit-code 1 --report-path gitleaks-results.sarif --report-format sarif
