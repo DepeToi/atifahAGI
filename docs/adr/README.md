@@ -25,3 +25,4 @@
 | 编号 | 决策 | 状态 | 日期 |
 | --- | --- | --- | --- |
 | [0001](0001-ai-collaboration-workflow.md) | AI 协作工作流与自动化门禁 | 已采纳 | 2026-11-28 |
+| [0002](0002-contract-freeze-baseline.md) | 契约首次冻结 arch-baseline-v0.1 | 已采纳 | 2026-11-29 |

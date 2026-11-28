@@ -44,6 +44,11 @@ docs/contracts/
   2. 契约 PR 单独评审合并；首次冻结与破坏性变更合并后打新基线标签。
   3. 按 `api-conventions.md` §10 同步受影响文档与常量（`common-core`、前端 `src/api/types.ts`）。
   4. Feature 任务包更新 `contract_baseline` 后才可进入实现；不得在同一 PR 里同时改契约与实现。
+- **冻结记录**（基线与决策 ADR 的唯一对照表；新增冻结只在此追加行，不在正文散写 ADR 引用）：
+
+| 基线标签 | 冻结日期 | 范围 | 决策 ADR | 备注 |
+| --- | --- | --- | --- | --- |
+| `arch-baseline-v0.1` | 2026-11-29 | `api-conventions.md`、`openapi/auth-service.yaml`、`db/auth-service.sql` | [ADR-0002](../adr/0002-contract-freeze-baseline.md) | 首次冻结；`_template.*` 不计入，骨架服务契约随实现逐服务冻结 |
 
 ## 4. 冻结检查清单
 
