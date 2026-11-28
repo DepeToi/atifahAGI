@@ -34,7 +34,7 @@ atifah-common/*|atifah-gateway/*|\
 docs/tasks/README.md|docs/tasks/_TEMPLATE.md|\
 docs/review/standards.md|docs/review/report-template.md|docs/review/reports/README.md) echo arch ;;
     .github/*|deploy/*|*Dockerfile*|*.dockerignore) echo ops ;;
-    docs/*|*.md|TODO.md) echo docs ;;
+    docs/*|*.md) echo docs ;;
     atifah-services/*|atifah-admin-web/*|atifah-app/*) echo feat ;;
     *) echo ops ;;
   esac
