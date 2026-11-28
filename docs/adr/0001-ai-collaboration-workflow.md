@@ -21,15 +21,17 @@
 - **R3 契约冻结**：`docs/contracts/` 是接口 / DDL / 事件唯一依据，架构基线用 `main` 上的 `arch-baseline-vX.Y` 标签冻结；任务包 `contract_baseline` 必须指向存在且为 `main` 祖先的标签。
 - **R4 任务包状态机**：`draft / ready / in-review / done / blocked` 五状态，只有授权角色可流转；禁止 status-only PR（维护者 `status-batch` 批量收口除外）；状态与 PR / 合并证据不符按 DOC-04 处理。
 - **R5 评审与验证**：Codex 按 `docs/review/standards.md` 的规则编号与四级结论（Blocker / Major / Minor / Question）只读评审，按 A/B/C 级核验 CI 与风险测试；评审记录以 PR 评论为准。
-- **R6 CI 自动化门禁**：机械可判定项交给 CI（`.github/scripts/`，纯 bash + git，零第三方依赖）：
-  - `ci-detect.sh` 变更分类，docs-only PR 跳过构建 job；
-  - `ci-scope-check.sh` 变更类型与路径一致性（SCOPE-01/03、DOC-01、GIT-07）+ Feature 任务包与「允许修改」路径校验；
-  - `ci-static-gates.sh` 静态规则，只查 diff 新增行（DB-02 / CODE-01 / CODE-04 / CODE-06 / ARCH-03 / ARCH-04）；
-  - `ci-task-validate.sh` 任务包 front matter 与基线标签存在性（DOC-04 机械部分）；
-  - `ci-diff-size.sh` 生产语义 diff ≤400 行近似统计（SCOPE-02）；
-  - `ci-compose-config.sh` compose 配置校验（Ops B 级验证自动化）。
+- **R6 CI 自动化门禁**：机械可判定项交给 CI（`.github/scripts/ci-gates.sh`，纯 bash + git，零第三方依赖，单脚本子命令模式，由 `.github/workflows/ci.yml` 分步调用）：
+  - `detect` 变更分类，docs-only PR 跳过构建 job；
+  - `scope` 变更类型与路径一致性（SCOPE-01、GIT-07）+ Feature 任务包存在性、`status=in-review` 与「允许修改」路径校验（SCOPE-03 受保护文件授权与 DOC-01 契约变更流程由 Codex 评审覆盖，不做机械校验）；
+  - `static` 静态规则，只查 diff 新增行（DB-02 / CODE-01 / CODE-04 / CODE-08 / ARCH-03 / ARCH-04）；
+  - `task` 任务包 front matter 与基线标签存在性（DOC-04 机械部分）；
+  - `size` 生产语义 diff ≤400 行近似统计（SCOPE-02：测试、生成文件与治理文档不计，docs/contracts 与 docs/rules 全量计入）；
+  - `compose` compose 配置语法校验（Ops B 级验证自动化，含测试/生产编排模板哑变量校验）。
 
   CI 只覆盖机械项，语义评审仍由 Codex 执行（落实 standards.md §7「增加自动化检查」的机制）。
+
+  修订记录：2026-11-29 按仓库实际实现回写——R6 初稿按六个单脚本设想编写，仓库落地时即为单一 `ci-gates.sh` 子命令模式；静态规则编号 CODE-06 更正为 CODE-08（CODE-06 仅为 DB-02 报错文案别名）；scope 机械校验范围更正为 SCOPE-01 · GIT-07（SCOPE-03 与 DOC-01 属语义评审项）。
 - **R7 分支模型**：默认分支 `main`（受保护，禁直推 / force-push），Feature 用 `feat/T-xxx-<slug>`，架构 / 部署 / 文档分别 `arch/`、`ops/`、`docs/`；AI 的 commit / push / 开 PR 须按 GIT-01 逐任务授权。
 
 ## 备选方案
