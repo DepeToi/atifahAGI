@@ -31,6 +31,7 @@ docs/contracts/
 ## 3. 冻结与变更流程
 
 - **冻结**：Claude 产出契约并经维护者确认后，在 `main` 打 `arch-baseline-vX.Y` 标签（首个为 `arch-baseline-v0.1`）。Feature 任务包的 `contract_baseline` 字段必须指向已存在且是 `main` 祖先的标签（`docs/tasks/README.md` §4）。
+- **当前基线**：`arch-baseline-v0.1`（首次冻结，决策见 [ADR-0002](../adr/0002-contract-freeze-baseline.md)）：覆盖 `api-conventions.md` 与 auth-service 的 openapi / db 契约；`_template.*` 不计入，骨架服务契约随实现逐服务冻结。
 - **变更分级**（DOC-01，与 `AGENTS.md` §0 一致）：
 
   | 性质 | 前置产物 |
