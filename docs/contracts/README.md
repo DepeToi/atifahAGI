@@ -31,7 +31,6 @@ docs/contracts/
 ## 3. 冻结与变更流程
 
 - **冻结**：Claude 产出契约并经维护者确认后，在 `main` 打 `arch-baseline-vX.Y` 标签（首个为 `arch-baseline-v0.1`）。Feature 任务包的 `contract_baseline` 字段必须指向已存在且是 `main` 祖先的标签（`docs/tasks/README.md` §4）。
-- **当前基线**：`arch-baseline-v0.1`（首次冻结，决策见 [ADR-0002](../adr/0002-contract-freeze-baseline.md)）：覆盖 `api-conventions.md` 与 auth-service 的 openapi / db 契约；`_template.*` 不计入，骨架服务契约随实现逐服务冻结。
 - **变更分级**（DOC-01，与 `AGENTS.md` §0 一致）：
 
   | 性质 | 前置产物 |
@@ -45,6 +44,11 @@ docs/contracts/
   2. 契约 PR 单独评审合并；首次冻结与破坏性变更合并后打新基线标签。
   3. 按 `api-conventions.md` §10 同步受影响文档与常量（`common-core`、前端 `src/api/types.ts`）。
   4. Feature 任务包更新 `contract_baseline` 后才可进入实现；不得在同一 PR 里同时改契约与实现。
+- **冻结记录**（基线与决策 ADR 的唯一对照表；新增冻结只在此追加行，不在正文散写 ADR 引用）：
+
+| 基线标签 | 冻结日期 | 范围 | 决策 ADR | 备注 |
+| --- | --- | --- | --- | --- |
+| `arch-baseline-v0.1` | 2026-11-29 | `api-conventions.md`、`openapi/auth-service.yaml`、`db/auth-service.sql` | [ADR-0002](../adr/0002-contract-freeze-baseline.md) | 首次冻结；`_template.*` 不计入，骨架服务契约随实现逐服务冻结 |
 
 ## 4. 冻结检查清单
 

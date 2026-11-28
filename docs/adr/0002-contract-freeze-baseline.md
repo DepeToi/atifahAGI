@@ -23,7 +23,7 @@
   - `docs/contracts/db/auth-service.sql`（`t_auth_account`、`t_auth_refresh_token` 逻辑 Schema）。
 - `_template.yaml` / `_template.sql` / `_template.md` 以 `_` 开头，按 `docs/contracts/README.md` §1 不视为已冻结契约，不在冻结范围。
 - 骨架服务（user/mood/analysis/community/content/message/growth/stats/admin）暂无契约文件，不冻结；各自契约随对应 Feature 的架构阶段另行产出并按 DOC-01 分级评审。
-- 执行顺序：本 ADR 与 `docs/contracts/README.md` 的基线状态标注合并入 `main` 后，由维护者在 `main` 打 `arch-baseline-v0.1` 标签并推送，随后继续 ADR-0001 遗留清单（分支保护、`gh label create status-batch`）。
+- 执行顺序：本 ADR 与 `docs/contracts/README.md` 的冻结记录表合并入 `main` 后，由维护者在 `main` 打 `arch-baseline-v0.1` 标签并推送，随后继续 ADR-0001 遗留清单（分支保护、`gh label create status-batch`）。
 - 明确不做：不借本次冻结修改任何契约内容；不一次性补全 9 个服务的契约。
 
 ## 备选方案
@@ -38,7 +38,7 @@
 
 - 正面：Feature 任务包 DoR 可满足，Feature 流程点火；契约从草案变为唯一依据（优先级高于实现代码）；CI task 门禁的基线校验开始有意义。
 - 负面 / 代价：上述契约的任何变更从此必须走单独契约 PR 并按 DOC-01 分级；auth-service 契约若发现错误需走兼容/破坏性变更流程，不能再就地修改。
-- 需要同步修改的文档与代码：`docs/adr/README.md` 索引新增本条；`docs/contracts/README.md` §3 增加"当前基线"状态标注。无代码、配置与数据影响。
+- 需要同步修改的文档与代码：`docs/adr/README.md` 索引新增本条；`docs/contracts/README.md` §3 末尾新增「冻结记录」对照表（基线与决策 ADR 的唯一映射，不在正文散写引用）。无代码、配置与数据影响。
 - 回滚方式：无 Feature 任务包引用该标签前，删除标签即回到草案状态；本 ADR 标记已废弃。已产生依赖后回滚需评估存量任务包并出新 ADR。
 
 ## 关联
