@@ -103,4 +103,4 @@ Codex 按 `docs/review/standards.md` §4 的 A/B/C 级核验 CI 与风险对应�
 
 | 编号 | 标题 | 服务 | contract_baseline | 状态 | PR |
 | --- | --- | --- | --- | --- | --- |
-| T-001 | 管理后台根目录空壳锁文件清理 | admin-web | arch-baseline-v0.1 | done | #7（收口 #10） |
+| T-001 | 管理后台 根目录空壳锁文件清理 | admin-web | arch-baseline-v0.1 | done | #7（收口 #10） |
