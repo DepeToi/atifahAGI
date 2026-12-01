@@ -150,7 +150,7 @@ services:
 
   # 需要验证分布式事务时启用：docker compose --profile seata up -d
   seata-server:
-    image: seataio/seata-server:2.5.0
+    image: apache/seata-server:2.5.0
     container_name: atifah-seata-server
     profiles: [ "seata" ]
     restart: unless-stopped

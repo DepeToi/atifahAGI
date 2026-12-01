@@ -468,7 +468,7 @@ frontend/src
 | rocketmq-broker | apache/rocketmq:5.3.1 | 10909/10911/10912 |
 | rocketmq-dashboard | rocketmq-dashboard:1.0.0 | 8180 |
 | sentinel-dashboard | bladex/sentinel-dashboard:1.8.8 | 8858 |
-| seata-server | seataio/seata-server:2.5.0 | 8091/7091 |
+| seata-server | apache/seata-server:2.5.0 | 8091/7091 |
 | nginx | nginx:1.27-alpine | 80 |
 
 Volumes：`mysql-data` / `redis-data` / `rocketmq-store`；网络 `atifah-net`；控制台类容器归入 `ops` profile（`docker compose --profile ops up -d`）。
